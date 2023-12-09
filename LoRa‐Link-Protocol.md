@@ -73,6 +73,20 @@ If the message is a directed message, the message will be forwarded, if the rece
 When the message is not directly for the receiving node, it will be ignored, when the sender is in the node- and routing-table, otherwise a HELLO_REQ will be send to the sending node.  
 
 
+#### HELLO_REQ
+
+This command will be send, if the sender does not know anything about the receiving node. The retrieved information will be used for the interface to show the device name or device location or to change the importance of the node in the routing.
+
+
+#### HELLO_CONF
+
+This command will set the device state to "connected". 
+
+
+#### QUERY_REQ
+
+If a node doesn't know a node ID or the name of the device, or if the routing information missing,  
+ 
 
 
 ## LoRa-Link
