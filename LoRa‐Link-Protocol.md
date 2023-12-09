@@ -60,11 +60,11 @@ Every message contains the following data:
 
 |Name         | Type | Size | Desc |
 | --- |---|---|---|
-|Protocol Type |BYTE  |1     Type of message / command|
-|Sender Device vDWORD |4     ID of the sending node|
-|User ID       |DWORD |4     ID of the sending User|
-|Payload Len   |BYTE | 1     Length of the payload data|
-|Data         |      | xx|
+|Protocol Type |BYTE  |1     |Type of message / command|
+|Sender Device vDWORD |4    | ID of the sending node|
+|User ID       |DWORD |4     |ID of the sending User|
+|Payload Len   |BYTE | 1    | Length of the payload data|
+|Data         |      | xx||
 
 ### Message Type / Command
 
