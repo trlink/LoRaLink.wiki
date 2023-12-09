@@ -51,6 +51,22 @@ The message type consists out of a command and a sub command. Sub commands are I
 
 ## LoRa-Link
 
+This protocol is on the application layer. It is responsible to send the Chat- or ShoutOut-Messages to the recipient. It is also responsible to send the GPS tracking information.
 
+### Message Structure (Header)
 
+Every message contains the following data:
 
+Name          Type  Size  Desc
+Protocol Type BYTE  1     Type of message / command
+Sender Device DWORD 4     ID of the sending node
+User ID       DWORD 4     ID of the sending User
+Payload Len   BYTE  1     Length of the payload data
+Data                xx
+
+### Message Type / Command
+
+| Command | Description |
+| --- | --- |
+| DATA_HEADER | This command informs the receiver about a file which is stored on the sender device |
+ 
