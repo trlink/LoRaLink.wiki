@@ -1,0 +1,3 @@
+Welcome to the LoRaLink wiki!
+
+I will add more stuff from time to time...
