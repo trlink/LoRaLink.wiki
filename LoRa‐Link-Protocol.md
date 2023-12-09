@@ -3,19 +3,19 @@
 LoRa-Link uses 2 different protocols:
 
 - Network (aka SkyNet)
-- Application LoRa-Link
+- Application (aka LoRa-Link)
 
 Supported Transport can be TCP and LoRa.
 
 
-# SkyNet
+## SkyNet
  
 Yes i know, but I wanted it so... :)
 
 SkyNet is responsible for building the net, connect to nodes and forwards data through the net.
 
 
-## Message Structure (Header)
+### Message Structure (Header)
 
 Every message contains the following data:
 
@@ -42,5 +42,15 @@ The message type consists out of a command and a sub command. Sub commands are I
 | HELLO | CONF | The answer to a HELLO_IND. When this message is received, the device changes its state to connected | 
 | HELLO | REQ | When a device receives a message for a unknown device, it sends a HELLO_REQ to the unknown device to retrieve the device info |
 | KEEPALIVE| IND | The device sends this message to keep other devices informed that the device is still available |
-| QUERY| REQ |  |
- 
+| QUERY| REQ | When a device is unknown and the node does not know how to reach the device, it sends a QUERY_REQ to the network. The device which knows the Node answers with a QUERY_RESP. The Node can than build its routing table and send the HELLO_REQ to the unknown Node. |
+| QUERY| RESP | The answer on a QUERY_REQ |
+| DATA | IND | Incoming LoRa-Link protocol data |
+| DATA | CONF| The answer |
+| PROTOCOL_MSG | CONF | Answer to a message, if the recipient can't be reached | 
+
+
+## LoRa-Link
+
+
+
+
