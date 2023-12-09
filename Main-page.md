@@ -2,6 +2,12 @@ Welcome to the LoRaLink wiki!
 
 I will add more stuff from time to time...
 
+# What is LoRa-Link
+
+Initially I created its predecessor (TR-Link) to send short messages and sensor data from inside caves. The system had some disadvantages, so I redesigned everything to build a multi user off grid communication system. The main idea was, to provide everything to stay in touch with the outside world in case of a break down of the communication systems (especially for the situation in Ukraine). 
+
+
+
 # Build Environment
 
 Please check the build.html file what things to use, to get the code on your ESP.
