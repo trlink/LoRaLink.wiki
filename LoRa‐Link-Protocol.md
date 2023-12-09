@@ -41,4 +41,6 @@ The message type consists out of a command and a sub command. Sub commands are I
 | HELLO | IND | Used to connect to the network. A receiver picks up the message and sends a HELLO_CONF. The HELLO_IND also contains time information to synchronize the time between the different nodes |
 | HELLO | CONF | The answer to a HELLO_IND. When this message is received, the device changes its state to connected | 
 | HELLO | REQ | When a device receives a message for a unknown device, it sends a HELLO_REQ to the unknown device to retrieve the device info |
+| KEEPALIVE| IND | The device sends this message to keep other devices informed that the device is still available |
+| QUERY| REQ |  |
  
