@@ -19,17 +19,18 @@ SkyNet is responsible for building the net, connect to nodes and forwards data t
 
 Every message contains the following data:
 
-Name          Type  Size  Desc
-Msg Length    BYTE  1     Overall Length of message
-Msg ID        DWORD 4     ID of Message from sender
-Msg Type      BYTE  1     Type of Message (COMMAND & SUB_COMMAND)
-Hop Count     DWORD 4     Number of Hops passed
-Sender ID     DWORD 4     Sender Device ID
-Receiver ID   DWORD 4     Receiver Device ID
-Origin ID     DWORD 4     Originating Device ID
-Via ID        DWORD 4     Via Device ID
-Data          BYTE  XX    Data
-CheckSum      DWORD 4     CheckSum of complete message
+| Name | Type | Size | Desc |
+| --- | --- | --- | --- |
+|Msg Length   | BYTE | 1    | Overall Length of message|
+|Msg ID       | DWORD| 4    | ID of Message from sender|
+|Msg Type     | BYTE | 1    | Type of Message (COMMAND & SUB_COMMAND)|
+|Hop Count    | DWORD| 4    | Number of Hops passed|
+|Sender ID    | DWORD| 4    | Sender Device ID|
+|Receiver ID  | DWORD| 4    | Receiver Device ID|
+|Origin ID    | DWORD| 4    | Originating Device ID|
+|Via ID       | DWORD| 4    | Via Device ID|
+|Data         | BYTE | XX   | Data|
+|CheckSum     | DWORD |4    | CheckSum of complete message|
 
 
 ### Message Type / Command
@@ -57,12 +58,13 @@ This protocol is on the application layer. It is responsible to send the Chat- o
 
 Every message contains the following data:
 
-Name          Type  Size  Desc
-Protocol Type BYTE  1     Type of message / command
-Sender Device DWORD 4     ID of the sending node
-User ID       DWORD 4     ID of the sending User
-Payload Len   BYTE  1     Length of the payload data
-Data                xx
+|Name         | Type | Size | Desc |
+| --- |---|---|---|
+|Protocol Type |BYTE  |1     Type of message / command|
+|Sender Device vDWORD |4     ID of the sending node|
+|User ID       |DWORD |4     ID of the sending User|
+|Payload Len   |BYTE | 1     Length of the payload data|
+|Data         |      | xx|
 
 ### Message Type / Command
 
