@@ -17,5 +17,21 @@ Later on, after you have a running node, the administration interface has a file
 
 Please also check the comments in the code, this should help a lot...
 
- 
+## Scheduled (persistant) Tasks
+
+When ever the node needs to do something critical, a DB-Task will be created. Since the devices can crash anytime or get out of reach, power, or whatever the data is stored (safely) on the SD-card. In case of a reboot, the node restarts executing these tasks after connecting to the network (and after the time was synchronized). 
+
+A task can have sub-tasks attached to it, which can execute different functions on success or failure.
+
+| Task name | Description |
+| --- | --- |
+| QUERYNODE | This task will be created, if a node does not know how to contact a specific node. It will ask in the local sphere if the node is known, if true, another node answers with the missing data, so that the node can reach the node and query for the data. |
+| QUERYUSER | If an user sends a message to another user on another device, the user will be queried on the other device |
+| SENDMESSAGE | This task sends the Data Header to the receiver node. |
+| RSTFILETRANSFER | This task restarts data / message transfers which my be interrupted due to an unreachable device |  
+| REQUESTFILEDATA | This task will be created, when the data header was recieved, to retrieve the data from the sender node |
+| CONFIRMTRANSFER | Created with the data header, released and activated when all data blocks where retrieved |
+| CHECKWEBSERVER | Task which resets the ESP when the web server is not longer reachable. |
+| SEND_POSITION | Task which sends the actual GPS position via LoRa |
+
 
