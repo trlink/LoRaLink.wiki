@@ -50,6 +50,31 @@ The message type consists out of a command and a sub command. Sub commands are I
 | PROTOCOL_MSG | CONF | Answer to a message, if the recipient can't be reached | 
 
 
+#### HELLO_IND
+
+This command will be send in regular intervals, as long as the node is not connected. The messages contains the following payload:
+
+| Name| Size | Description |
+| --- | --- | --- | 
+| Device Type | 1 | Type of the device, can be set in the configuration. Informs the receiver if it is a repeater or personal device. The type has some influence on the routing |
+| Length Name | 1 | Length of the device name |
+| Device Name | x | Name of the sending node |
+| Latitude | 4 | Configured position of the Node |
+| Longitude | 4 | Configured position of the Node |
+| Orientation | 1 | Coordinate system orientation (deprecated) |
+| Timestamp | 4 | Current time on the node (if the node has a time source like RTC, GPS or NTP) |
+
+When this command is received, the node checks, if the sender is already in the node table, if not it will be added. If the node is not inside the routing table, it will be added there too...
+
+When the sender sends a timestamp, the receiving node uses it, to set its local if if it has no other source. Only when the node has a synchronized time, it will start the DB Task schedule and execute its tasks...
+
+If the message is a directed message, the message will be forwarded, if the receiving node is the responsible forwarding node (Via Node). If the device is the receiver (or if the message used 0 as receiver ID) it will answer the message with a HELLO_CONF.
+
+When the message is not directly for the receiving node, it will be ignored, when the sender is in the node- and routing-table, otherwise a HELLO_REQ will be send to the sending node.  
+
+
+
+
 ## LoRa-Link
 
 This protocol is on the application layer. It is responsible to send the Chat- or ShoutOut-Messages to the recipient. It is also responsible to send the GPS tracking information.
@@ -61,7 +86,7 @@ Every message contains the following data:
 |Name         | Type | Size | Desc |
 | --- |---|---|---|
 |Protocol Type |BYTE  |1     |Type of message / command|
-|Sender Device vDWORD |4    | ID of the sending node|
+|Sender Device |DWORD |4    | ID of the sending node|
 |User ID       |DWORD |4     |ID of the sending User|
 |Payload Len   |BYTE | 1    | Length of the payload data|
 |Data         |      | xx||
