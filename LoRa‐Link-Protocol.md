@@ -25,12 +25,14 @@ Every message contains the following data:
 |Msg ID       | DWORD| 4    | ID of Message from sender|
 |Msg Type     | BYTE | 1    | Type of Message (COMMAND & SUB_COMMAND)|
 |Hop Count    | DWORD| 4    | Number of Hops passed|
-|Sender ID    | DWORD| 4    | Sender Device ID|
-|Receiver ID  | DWORD| 4    | Receiver Device ID|
-|Origin ID    | DWORD| 4    | Originating Device ID|
-|Via ID       | DWORD| 4    | Via Device ID|
+|Sender ID    | DWORD| 4    | Sender Device ID*|
+|Receiver ID  | DWORD| 4    | Receiver Device ID*|
+|Origin ID    | DWORD| 4    | Originating Device ID*|
+|Via ID       | DWORD| 4    | Via Device ID*|
 |Data         | BYTE | XX   | Data|
 |CheckSum     | DWORD |4    | CheckSum of complete message|
+
+* Device ID = Node ID i was not consistent here... :(
 
 
 ### Message Type / Command
@@ -81,6 +83,13 @@ This command will be send, if the sender does not know anything about the receiv
 #### HELLO_CONF
 
 This command will set the device state to "connected". 
+
+
+#### KEEPALIVE_IND
+
+This message will be sent when there where 5min of inactivity on the RX side. The message will not be answered if received to reduce the transmission count. This message will reset an internal timer on all receiving devices. If the sender was not inside the routing table or is not known in the node table a HELLO_REQ will be send to the sender device.
+
+This message has no payload.
 
 
 #### QUERY_REQ
