@@ -5,7 +5,7 @@ LoRa-Link uses 2 different protocols:
 - Network (aka SkyNet)
 - Application (aka LoRa-Link)
 
-Supported Transport can be TCP and LoRa.
+Supported Transport can be TCP and LoRa and the maximum allowed packet size is 250 (SKYNET_PROTO_MAX_PACKET_LEN) bytes.
 
 
 ## SkyNet
@@ -149,7 +149,7 @@ The Node Type will be set in the Administration Interface and can be:
 
 When searching for a route to a specific device the function SearchBestMatchingRoute() searches for repeater with a fixed location first and uses the path with the lowest hop count. If it can't find a repeater, it searches inside the personal devices and choose the device with the lowest hop count.
 
-If a connection was closed (in case of IP disconnect or in case of LoRa idle timeout), the node and all nodes where the node (or TaskID) is the transport node will be removed from the routing table.  
+If a connection was closed (in case of IP disconnect or in case of LoRa idle timeout), the node and all nodes where the node (or TaskID) is the transport node will be removed from the routing table. When a message was received the device checks, if the sender is in the routing table, if not it will be added.  
 
 
 
@@ -174,4 +174,18 @@ Every message contains the following data (payload):
 | Command | Description |
 | --- | --- |
 | DATA_HEADER | This command informs the receiver about a file which is stored on the sender device |
+| DATA_HEADER_RESP | The answer on a DATA_HEADER |
+| DATA_REQ | This command will be used to request a specific block from a message |
+| DATA_RESP | This command will be used to request a specific block from a message |
+| DATA_COMPLETE_IND | This command will be send, if the receiver node of a message has received the whole message |
+| DATA_COMPLETE_RESP | The answer to the IND |
+| USERQ_REQ | If the device does not know the receiver user ID of a message |
+| USERQ_RESP | The answer on a User Query |
+| SHOUTOUT_IND | Incoming ShoutOut |
+| SHOUTOUT_CONF | Answer |
+
+
+
+
+
  
