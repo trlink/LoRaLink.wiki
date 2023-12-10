@@ -85,8 +85,37 @@ This command will set the device state to "connected".
 
 #### QUERY_REQ
 
-If a node doesn't know a node ID or the name of the device, or if the routing information missing,  
- 
+If a node doesn't know a node ID or the name of the device, or if the routing information missing, it creates a DB-Task (DBTASK_QUERYNODE) to retrieve the information from any node who received the request. If no answer was received, a flag will be set, that allows the receiving nodes to forward the request to other known nodes. 
+
+Every message contains the following data (payload):
+
+|Name         | Type | Size | Desc |
+| --- |---|---|---|
+| Allow Forward | byte | 1 | If set to 1, the message can be forwarded to other devices, if the receiving node can't answer the request |
+| Length of Name | byte | 1 | Length of the node name |
+| Name  | byte | xx | Name of the Node to query (can be empty) |
+| Node ID | DWORD | 4 | ID of the Node to query (can be 0) |
+| Schedule ID | DWORD | 4 | ID of the Schedule which created the request, it will be sent back with the RESP to remove the task |
+
+When this message was received,  the device (node) checks if the Node ID is set und try to find the ID in it's node table, if the node can't be found by the ID, the name will be used. If the name or the ID was found a query response will be send.
+
+
+
+#### QUERY_RESP
+
+This message will be send, when a QUERY_REQ was received and if the receiver knows the requested node.
+
+Every message contains the following data (payload):
+
+|Name         | Type | Size | Desc |
+| --- |---|---|---|
+| Length of Name | byte | 1 | Length of the node name |
+| Name  | byte | xx | Name of the Node to query (can be empty) |
+| Node ID | DWORD | 4 | ID of the Node to query (can be 0) |
+| Schedule ID | DWORD | 4 | ID of the Schedule which created the request, it will be sent back with the RESP to remove the task |
+| Device Type | int | 2 | Type of device (repeater, personal node, ...)|
+
+If the message was send through the DB-Task Scheduler (Schedule ID > 0), the Schedule will be removed.
 
 
 ## LoRa-Link
@@ -95,7 +124,7 @@ This protocol is on the application layer. It is responsible to send the Chat- o
 
 ### Message Structure (Header)
 
-Every message contains the following data:
+Every message contains the following data (payload):
 
 |Name         | Type | Size | Desc |
 | --- |---|---|---|
