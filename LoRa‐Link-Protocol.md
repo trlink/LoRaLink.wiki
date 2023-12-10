@@ -77,12 +77,12 @@ When the message is not directly for the receiving node, it will be ignored, whe
 
 #### HELLO_REQ
 
-This command will be send, if the sender does not know anything about the receiving node. The retrieved information will be used for the interface to show the device name or device location or to change the importance of the node in the routing.
+This command will be send, if the sender does not know anything about the receiving node. The retrieved information will be used for the interface to show the device name or device location or to change the importance of the node in the routing. We don't answer this REQ by a RESP, since the receiver will send a HELLO_IND...
 
 
 #### HELLO_CONF
 
-This command will set the device state to "connected". 
+This command will set the device state to "connected" when received. 
 
 
 #### KEEPALIVE_IND
@@ -125,6 +125,32 @@ Every message contains the following data (payload):
 | Device Type | int | 2 | Type of device (repeater, personal node, ...)|
 
 If the message was send through the DB-Task Scheduler (Schedule ID > 0), the Schedule will be removed.
+
+
+### Routing
+
+Messages are handled inside a CSkyNetConnectionHandler. The connection handler has a source type (LoRa-Modem or TCP connection). Together with its TaskID the connection from which a message was received is identifiable.
+
+The node table (struct) in CSkyNetRouting.h uses the following information:
+
+* Node ID
+* Via Node ID
+* Hop Count
+* Node Type
+
+The Node ID is the receiver node of a message. The Via Node ID is the first node in the chain, from which the Node ID can be reached. The Hop Count specifies the number of nodes inside the chain to reach the node. The node type defines how reliable a path is:
+
+The Node Type will be set in the Administration Interface and can be:
+
+* Personal (Your own device, the device location can change any time)
+* Resonal Repeater (Your own device, shared with other users (maybe a device per family), the location can change any time)
+* Repeater with public access (The device location is fixed and the device accept user registrations)
+* Repeater (The device location is fixed, registrations are forbidden)
+
+When searching for a route to a specific device the function SearchBestMatchingRoute() searches for repeater with a fixed location first and uses the path with the lowest hop count. If it can't find a repeater, it searches inside the personal devices and choose the device with the lowest hop count.
+
+If a connection was closed (in case of IP disconnect or in case of LoRa idle timeout), the node and all nodes where the node (or TaskID) is the transport node will be removed from the routing table.  
+
 
 
 ## LoRa-Link
