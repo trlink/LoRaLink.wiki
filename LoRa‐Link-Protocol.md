@@ -155,7 +155,7 @@ If a connection was closed (in case of IP disconnect or in case of LoRa idle tim
 
 ## LoRa-Link
 
-This protocol is on the application layer. It is responsible to send the Chat- or ShoutOut-Messages to the recipient. It is also responsible to send the GPS tracking information.
+This protocol is on the application layer. It is responsible to send the Chat- or ShoutOut-Messages to the recipient. It is also responsible to send the GPS tracking information. This protocol is send inside a SkyNet DATA_IND message.
 
 ### Message Structure (Header)
 
@@ -165,7 +165,7 @@ Every message contains the following data (payload):
 | --- |---|---|---|
 |Protocol Type |BYTE  |1     |Type of message / command|
 |Sender Device |DWORD |4    | ID of the sending node|
-|User ID       |DWORD |4     |ID of the sending User|
+|User ID       |DWORD |4     |ID of the sending User (can be 0)|
 |Payload Len   |BYTE | 1    | Length of the payload data|
 |Data         |      | xx||
 
@@ -184,6 +184,24 @@ Every message contains the following data (payload):
 | SHOUTOUT_IND | Incoming ShoutOut |
 | SHOUTOUT_CONF | Answer |
 
+#### DATA_HEADER
+
+The DATA_HEADER message informs the receiver about a message. The device will prepare the message in the database (nDataHeaderTableDef and nDataTableDef). Since the data have to be send in blocks, the necessary number of blocks are reserved in the DataTable (1 : n). After the data was written, two tasks are created:
+
+* DBTASK_CONFIRMTRANSFER
+* DBTASK_REQUESTFILEDATA
+
+With the header the data flow direction changes and the node starts to request block by block until all blocks are received. When all blocks are received, the 2nd task will be started to confirm the transfer. This task make sure, that the data tables get cleaned after transfer (check Task description).
+
+After creating the tasks, the RESP will be send. 
+
+This message will be send by the DB Task Scheduler (DBTASK_SENDMESSAGE), when a user send a chat message via the web application.
+
+
+ 
+#### DATA_HEADER_RESP
+
+When this message was received, the device removes the DBTASK_SENDMESSAGE, which was created from the Web-Application.
 
 
 
