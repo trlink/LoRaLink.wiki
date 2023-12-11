@@ -1,0 +1,39 @@
+# Admin-User
+
+For security reasons you can change the Admin-User and password here. The Admin-User has no other rights on the device (is not a regular user). If you want a Admin available as user, you need to register "admin" as user.
+
+# Access Point
+
+You can configure the AP on this tab.
+
+# WiFi Access
+
+On this tab you can configure the WiFi-Network to use for NTP, DDNS and Client / Server connections. If you have a DDNS subscription, you can also set the DDNS update on this tab.
+
+# LoRa-Link
+
+On this tab you can configure the internal LoRa-Link server or client.
+
+# Settings
+
+## Device Type
+
+The following types are supported:
+
+| Device Type | Description |
+| --- | --- |
+| Personal | This device is a personal device, it has no fixed location and it does not accept new user registrations, or stores messages for other users...Before switching to personal, you should choose "Rersonal - Repater" and create your account on this device.| 
+| Personal - Repeater | This device is a personal device, it has no fixed location but it accept user registrations and stores messages for other users... You can use this device in the family, where you share it among all users... |
+| Repeater - Public Access | This device is a public device, it has a fixed location and it accept user registrations and stores messages for users... |
+| Repeater - No Public Access | This device is only a repeater, it has a fixed location and only forwards the Network data...WLan Access will be turned off after 5 minutes after start.|
+
+You should choose the correct type, because this has influence on the routing mechanism: Repeaters are preferred when routing messages...
+
+## Device Node ID
+
+This is the unique node ID. 
+
+# Device Name
+
+Name of the device (should be unique!).
+
