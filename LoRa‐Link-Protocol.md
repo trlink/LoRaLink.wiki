@@ -15,6 +15,8 @@ Yes i know, but I wanted it so... :)
 SkyNet is responsible for building the net, connect to nodes and forwards data through the net.
 
 
+
+
 ### Message Structure (Header)
 
 Every message contains the following data:
@@ -128,6 +130,8 @@ If the message was send through the DB-Task Scheduler (Schedule ID > 0), the Sch
 
 
 ### Routing
+
+![MsgFlow](https://github.com/trlink/LoRaLink/assets/57213091/d79b850c-a7f3-4cfb-82ec-583592b70b57)
 
 Messages are handled inside a CSkyNetConnectionHandler. The connection handler has a source type (LoRa-Modem or TCP connection). Together with its TaskID the connection from which a message was received is identifiable.
 
