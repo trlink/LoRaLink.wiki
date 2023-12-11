@@ -33,7 +33,14 @@ You should choose the correct type, because this has influence on the routing me
 
 This is the unique node ID. 
 
-# Device Name
+## Device Name
 
 Name of the device (should be unique!).
+
+
+# User Management
+
+On this tab, you can manage existing users (delete, block, reset password)
+
+
 
