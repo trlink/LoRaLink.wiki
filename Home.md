@@ -17,6 +17,40 @@ Through the use of SD-Cards, it's possible to host a "huge" amount of data on th
 Please check the build.html file what things to use, to get the code on your ESP.
 During the development of this project I found some issues in used libraries. I fixed them and them them to the project owners, sometimes with (negative) response, sometime nothing happens. I forked these libraries, so make sure, that you use the forked ones if you don't want to run into troubles which are already solved...
 
+## Arduino IDE
+
+Download the Arduino IDE and add the following URL to the Board-Manager: 
+
+https://espressif.github.io/arduino-esp32/package_esp32_index.json
+
+After installing the ESP-Toolchain go to your Home-Directory open the "Arduino" folder, which should have a sub directory named "libraries". Go into this folder and clone the following repositories:
+
+- https://github.com/trlink/SX12XX-LoRa
+- https://github.com/trlink/WSFFileDB
+- https://github.com/trlink/ESP32_HTTPS_Server
+- https://github.com/trlink/TinyGPS
+
+Now install the following libraries from the Arduino IDE:
+
+- NTPClient 3.2.1
+- SD 1.2.4
+- Adafruit SSD1306 2.5.7
+- ArduinoJson 6.19.4
+- Bounce2 2.71.0
+- DS3231 1.1.0
+- EasyDDNS 1.8.0
+
+Now clone the LoRaLink code (https://github.com/trlink/LoRaLink) into the Arduino-folder and open the project in the Arduino IDE. Open the tab with the file "HardwareConfig.h" and select under "hardware" the device you are using (uncomment the define, enable only one config!). 
+
+Copy the content of the folder ".\LoRaLinkWeb\public_html" (under the LoRaLink-folder) into the root of the SD-Card and put this card into the adapter or shield.
+
+Compile or Flash the code directly on the device. 
+
+
+After flashing connect to the LoRaLinkAP Access-point and browse the Administration interface under http://192.168.5.1/administration.html
+
+
+
 ## Storage / SD-Card
 
 The Web-Application and the user data doesn't fit on the internal memory. I also ran into problems with SPIFFS when using fseek() and regular write-operations on the file. With LittleFS I ran into problems when accessing files from different threads. A SD-Card works out of the box. You can use the supplied adapter as a shield:
