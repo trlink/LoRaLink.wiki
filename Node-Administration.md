@@ -49,4 +49,6 @@ The position of the device, which will be send if no GPS-Receiver is connected.
 On this tab, you can manage existing users (delete, block, reset password)
 
 
+# Files
 
+You can browse the file system, download the configuration, update or delete files on this tab.
