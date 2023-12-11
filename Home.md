@@ -17,6 +17,24 @@ Through the use of SD-Cards, it's possible to host a "huge" amount of data on th
 Please check the build.html file what things to use, to get the code on your ESP.
 During the development of this project I found some issues in used libraries. I fixed them and them them to the project owners, sometimes with (negative) response, sometime nothing happens. I forked these libraries, so make sure, that you use the forked ones if you don't want to run into troubles which are already solved...
 
+## Storage / SD-Card
+
+The Web-Application and the user data doesn't fit on the internal memory. I also ran into problems with SPIFFS when using fseek() and regular write-operations on the file. With LittleFS I ran into problems when accessing files from different threads. A SD-Card works out of the box. You can use the supplied adapter as a shield:
+
+![SDCard](https://github.com/trlink/LoRaLink/assets/57213091/17fdfd11-307a-443d-ad0c-839fee84ad0e)
+
+Solder the SD-Card to the following Pins:
+
+| Pin | T-Beam | ESP32 | Heltec ESP32v3 |
+| --- | ---| ---| ---|
+| VCC| 3.3v Pin | 3.3v Pin | 3.3v Pin |
+| GND| Any GND Pin | Any GND Pin | Any GND Pin |
+|MISO | 4 | 22 | 22 |
+|MOSI | 25 | 21 | 21 |
+|CS | 2 | 13 | 13 |
+|SCK | 13 | 17 | 17 |
+
+
 
 
 # Application Description 
