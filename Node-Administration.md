@@ -38,6 +38,12 @@ This is the unique node ID.
 Name of the device (should be unique!).
 
 
+## Device Position
+
+The position of the device, which will be send if no GPS-Receiver is connected.
+
+
+
 # User Management
 
 On this tab, you can manage existing users (delete, block, reset password)
