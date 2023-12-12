@@ -15,7 +15,7 @@ Through the use of SD-Cards, it's possible to host a "huge" amount of data on th
 # Build Environment
 
 Please check the build.html file what things to use, to get the code on your ESP.
-During the development of this project I found some issues in used libraries. I fixed them and them them to the project owners, sometimes with (negative) response, sometime nothing happens. I forked these libraries, so make sure, that you use the forked ones if you don't want to run into troubles which are already solved...
+During the development of this project I found some issues in used libraries. I fixed them and send them to the project owners, sometimes with (negative) response ("depends on architecture"), sometime nothing happens (last change 4 years ago). I forked these libraries, so please make sure, that you use the forked ones if you don't want to run into troubles (crashes) which are already solved...
 
 ## Arduino IDE
 
@@ -40,7 +40,9 @@ Now install the following libraries from the Arduino IDE:
 - DS3231 1.1.0
 - EasyDDNS 1.8.0
 
-Now clone the LoRaLink code (https://github.com/trlink/LoRaLink) into the Arduino-folder and open the project in the Arduino IDE. Open the tab with the file "HardwareConfig.h" and select under "hardware" the device you are using (uncomment the define, enable only one config!). 
+(Updated versions may be ok too, but you need to check it by yourself)
+
+Now clone the LoRaLink code (https://github.com/trlink/LoRaLink) into the Arduino-folder and open the project in the Arduino IDE. Open the tab with the file "HardwareConfig.h" and select under "hardware" the device you are using (uncomment the define, enable only one config!). Set the controller in the Arduino IDE too...
 
 Copy the content of the folder ".\LoRaLinkWeb\public_html" (under the LoRaLink-folder) into the root of the SD-Card and put this card into the adapter or shield.
 
@@ -71,11 +73,10 @@ Solder the SD-Card to the following Pins:
 
 
 
-# Application Description 
+# Internal Application Description / Workflows 
 
 This project uses Tasks, persistant tasks which are stored in a file based database and threads... It stores the data on a SD-Card.
  
-
 Even if supported in the Code, SPIFFS or LittleFS are not a good choice. Initially I started with SPIFFS but ran into the problem, that files get corrupted when using fseek() and read and write in a file at a regular base. This always resulted in a damaged file. LittleFS caused more trouble than SPIFFS, so I stopped that experiment and switched directly to a SD-Card, which worked out of the box and was faster then SPIFFS. SD-Cards are quite cheap and the micro SD adapter can be used as a shield...
 
 Later on, after you have a running node, the administration interface has a file uploader, so you don't need to have the SD-card accessible... 
@@ -84,11 +85,12 @@ Please also check the comments in the code, this should help a lot...
 
 
 
+
 ## Scheduled (persistant) Tasks
 
 When ever the node needs to do something critical, a DB-Task will be created. Since the devices can crash anytime or get out of reach, power, or whatever the data is stored (safely) on the SD-card. In case of a reboot, the node restarts executing these tasks after connecting to the network (and after the time was synchronized). 
 
-A task can have sub-tasks attached to it, which can execute different functions on success or failure.
+A task can have sub-tasks attached to it, which can execute different functions on success or failure. The task scheduler checks every 20 seconds if there are tasks which needs to be executed. 
 
 | Task name | Description |
 | --- | --- |
@@ -102,4 +104,19 @@ A task can have sub-tasks attached to it, which can execute different functions 
 | SEND_POSITION | Task which sends the actual GPS position via LoRa |
 
 
+### QUERYNODE 
+
+When a user starts a chat to another user, the user id and the node id of the remote device must be known by the sending node. In this case user1@node3 is unknown to the sending node, so it creates a task to query "node3" and a task to query for the user ID of "user1" (QUERYUSER). The task are linked together, so when QUERYNODE is finished, QUERYUSER will be started (or removed, depends on the result).
+
+QUERYNODE happens on SkyNet-Protocol level and will send a "QUERY_REQ" to all local connections (in the first try). The outcome of QUERY_REQ is a HELLO_REQ / HELLO_IND when a node sends information to the requesting node (happens on SkyNet-Level). When the request was answered, the device should have the node in the node-table, and will release the "QUERYUSER"-Task (or remove it, when the task failed).  
+
+### QUERYUSER
+
+When a chat-command was send to the device via the web-application, the device lookup the ID of the requested user in the users contact-table. If the user is known, only a SENDMESSAGE-task will be created, otherwise QUERYUSER (and maybe QUERYNODE) and chained together. When the node is known on the device, the USERQ_REQ will be send to the other node (this happens on LoRaLink-Protocol level). When the answer was received, the SENDMESSAGE-Task will be released (or removed, depends on the answer).
+
+### SENDMESSAGE
+
+When a chat-command was send to the device via the web-application, this task sends the data-header to the receiver node and informs it about the pending data transfer. This task will be removed, after the header was confirmed by the other device (the data flow changes, the device is not sending the data, the device waits until the data is fetched).
+
+### REQUESTFILEDATA 
 
