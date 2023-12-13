@@ -9,12 +9,12 @@ Initially I created its predecessor (TR-Link) to send short messages and sensor 
 
 LoRa-Link supports direct 1:1 Chat and so called "Shout Out" messages which are limited in length but faster than regular chats and send to everyone (1 : many). It also supports end-to-end encryption for chat messages (only chat!). 
 
-Through the use of SD-Cards, it's possible to host a "huge" amount of data on the micro controller, so one device can be shared among several users. The Web-Application to access the device makes it easier for clients to use the system, because only a modern browser is needed...
+Through the use of SD-Cards, it's possible to store a "huge" amount of data on the micro controller, so one device can be shared among several users. The Web-Application to access the device, makes it easier for clients to use the system, because only a modern browser is needed...
  
 
 # Build Environment
 
-Please check the build.html file what things to use, to get the code on your ESP.
+Please check the build.html file what things to use, to get the code on your ESP (For the moment, the Wiki is more recent).
 During the development of this project I found some issues in used libraries. I fixed them and send them to the project owners, sometimes with (negative) response ("depends on architecture"), sometime nothing happens (last change 4 years ago). I forked these libraries, so please make sure, that you use the forked ones if you don't want to run into troubles (crashes) which are already solved...
 
 ## Arduino IDE
@@ -49,13 +49,13 @@ Copy the content of the folder ".\LoRaLinkWeb\public_html" (under the LoRaLink-f
 Compile or Flash the code directly on the device. 
 
 
-After flashing connect to the LoRaLinkAP Access-point and browse the Administration interface under http://192.168.5.1/administration.html
+After flashing, connect to the LoRaLinkAP Access-point and browse the Administration interface under http://192.168.5.1/administration.html
 
 
 
 ## Storage / SD-Card
 
-The Web-Application and the user data doesn't fit on the internal memory. I also ran into problems with SPIFFS when using fseek() and regular write-operations on the file. With LittleFS I ran into problems when accessing files from different threads. A SD-Card works out of the box. You can use the supplied adapter as a shield:
+The Web-Application and the user data doesn't fit in the internal memory. I also ran into problems with SPIFFS when using fseek() and regular write-operations on the file. With LittleFS I ran into problems when accessing files from different threads. A SD-Card works out of the box. You can use the supplied adapter as a shield:
 
 ![SDCard](https://github.com/trlink/LoRaLink/assets/57213091/17fdfd11-307a-443d-ad0c-839fee84ad0e)
 
@@ -77,11 +77,11 @@ Solder the SD-Card to the following Pins:
 
 This project uses Tasks, persistant tasks which are stored in a file based database and threads... It stores the data on a SD-Card.
  
-Even if supported in the Code, SPIFFS or LittleFS are not a good choice. Initially I started with SPIFFS but ran into the problem, that files get corrupted when using fseek() and read and write in a file at a regular base. This always resulted in a damaged file. LittleFS caused more trouble than SPIFFS, so I stopped that experiment and switched directly to a SD-Card, which worked out of the box and was faster then SPIFFS. SD-Cards are quite cheap and the micro SD adapter can be used as a shield...
+Even if supported in the Code, SPIFFS or LittleFS are not a good choice. Initially I started with SPIFFS but ran into the problem, that files get corrupted when using fseek() and read() and write() in a file at a regular base. This always resulted in a damaged file or data loss. LittleFS caused more trouble than SPIFFS, so I stopped that experiment and switched directly to a SD-Card, which worked out of the box and was faster then SPIFFS. SD-Cards are quite cheap and the micro SD adapter can be used as a shield (to make it short: yes, they are mandatory ;) )...
 
-Later on, after you have a running node, the administration interface has a file uploader, so you don't need to have the SD-card accessible... 
+Later on, after you have a running node, the administration interface provides a file upload to update the files on the card, so you don't need to have the SD-card accessible... 
 
-Please also check the comments in the code, this should help a lot...
+If you plan to modify the code, please also check the comments in the code, this should help a lot...
 
 
 
