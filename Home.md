@@ -7,9 +7,17 @@ I will add more stuff from time to time, so feel free to come back at any time..
 
 Initially I created its predecessor (TR-Link) to send short messages and sensor data from inside caves. The system had some disadvantages, so I redesigned everything to build a multi user off grid communication system. The main idea was, to provide everything to stay in touch with the outside world in case of a break down of the communication systems (especially for the situation in Ukraine). It also can be used to send your GPS position and allows GPS tracking.
 
+![1000055603](https://github.com/trlink/LoRaLink/assets/57213091/cdbf3c06-ebdf-4e92-b95a-e9872757e279)
+
+
 LoRa-Link supports direct 1:1 Chat and so called "Shout Out" messages which are limited in length but faster than regular chats and send to everyone (1 : many). It also supports end-to-end encryption for chat messages (only chat!). 
 
 Through the use of SD-Cards, it's possible to store a "huge" amount of data on the micro controller, so one device can be shared among several users. The Web-Application to access the device, makes it easier for clients to use the system, because only a modern browser is needed...
+
+
+
+![Network](https://github.com/trlink/LoRaLink/assets/57213091/96651f56-6337-482a-8aa2-f6cb3a95dfd6)
+
  
 
 # Build Environment
@@ -51,6 +59,7 @@ Compile or Flash the code directly on the device.
 
 After flashing, connect to the LoRaLinkAP Access-point and browse the Administration interface under http://192.168.5.1/administration.html
 
+![1000055597](https://github.com/trlink/LoRaLink/assets/57213091/cfa2fad3-cfb7-4382-afe9-a81fd479c103)
 
 
 ## Storage / SD-Card
