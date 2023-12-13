@@ -33,7 +33,7 @@ As always, when we are talking about radio communication: it depends on:
 * QRN / QRM (Noise, nature (Sun eruption, ...) or Men made (other signals on the same frequency)
 * LoRa Settings
 
-If everything is perfect, there are distances covered reaching 200km. In my urban environment (indoor receiver) I get around 200m. I already reached 700m from a small mountain (Tetraeder, Bottrop, Germany) to another hill, where I had to hide one node near the ground with a short antenna, that it not got found...
+If everything is perfect, there are distances covered reaching 200km. In my urban environment (indoor receiver, small rubber antenna) I get around 200m. I already reached 700m from a small mountain (Tetraeder, Bottrop, Germany) to another hill, where I had to hide one node near the ground with a short antenna, that it not got found...
 
 
 
