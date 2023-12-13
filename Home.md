@@ -14,11 +14,51 @@ LoRa-Link supports direct 1:1 Chat and so called "Shout Out" messages which are 
 
 Through the use of SD-Cards, it's possible to store a "huge" amount of data on the micro controller, so one device can be shared among several users. The Web-Application to access the device, makes it easier for clients to use the system, because only a modern browser is needed...
 
+## How it works
 
+When you are placing nodes around your area, they automatically connect to each other and create a (mesh) network. Messages travel across the entire network following the shortest known path to reach any node in the network. You don't need to configure routes or paths to create or extend your / the  network.
 
 ![Network](https://github.com/trlink/LoRaLink/assets/57213091/96651f56-6337-482a-8aa2-f6cb3a95dfd6)
 
- 
+If a path is "blocked" or non existent anymore, the nodes choose another path (if possible). If a node fails, you can replace it by any other node. The new node will take over routing the packets without configuration (if it was not serving as a public repeater, if it was a public repeater and when the data was lost, all users are gone, if the content on the sd-card was not backed up).
+
+## Range of a node
+
+As always, when we are talking about radio communication: it depends on:
+
+* LOS (Line of sight, yes / no)
+* Antenna, Antenna, Antenna...
+* Height above ground
+* Output power (to be fair)
+* QRN / QRM (Noise, nature (Sun eruption, ...) or Men made (other signals on the same frequency)
+* LoRa Settings
+
+If everything is perfect, there are distances covered reaching 200km. In my urban environment (indoor receiver) I get around 200m. I already reached 700m from a small mountain (Tetraeder, Bottrop, Germany) to another hill, where I had to hide one node near the ground with a short antenna, that it not got found...
+
+
+
+### LOS - Line of sight
+
+The higher a frequency, the more influence buildings or other objects have between two receivers: the attenuation of an object between two receivers is greater at 800Mhz than at 433Mhz. Line of sight means that there are no objects between the receiver. 
+
+### Antenna
+
+The most important part on a radio: If the antenna is rubbish, the most expensive radio can't produce good results. But a cheap radio can work perfectly on a good antenna. When I lived in Austria, 15 years ago, I wasn't able to reach the most popular relais at the Gerlitze (2m) with my small antenna. Then somebody gave me an old TV Yagi antenna, matched to 2m ham radio and from that day on, I was able to reach the relais in a distance of 50km. But such directional antennas have the disadvantage, that they only work in one direction...
+
+So if you are not planning to build a link between 2 nodes, yagi antennas aren't a good choice. A bettter choice is a ground plane antenna, which works in all directions. You can cheaply build them by your own, if you have a VNA at hand (will add instructions here later).
+
+### Height above ground
+
+Yes, the ground also have some influence on the performance of an antenna, so when you can, place your antenna as height as you can...
+
+### Output power
+
+Yes, it also have influence on the distance your signal can be heard. But to be honest: instead increasing the power, use a better antenna!
+
+
+### LoRa Settings
+
+The settings have a significant influence on the distance of your signal: If you reduce the bandwidth, the signal can be heard in a greater distance. Reducing the bandwidth by half is like increasing the output power by 4!
 
 # Build Environment
 
