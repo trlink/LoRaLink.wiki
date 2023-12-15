@@ -96,6 +96,8 @@ Copy the content of the folder ".\LoRaLinkWeb\public_html" (under the LoRaLink-f
 
 Compile or Flash the code directly on the device. 
 
+If you want to change the web application, you can use Apache Netbeans to open the project.
+
 
 After flashing, connect to the LoRaLinkAP Access-point and browse the Administration interface under http://192.168.5.1/administration.html
 
