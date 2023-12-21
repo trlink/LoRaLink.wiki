@@ -2,9 +2,18 @@
 
 For security reasons you can change the Admin-User and password here. The Admin-User has no other rights on the device (is not a regular user). If you want a Admin available as user, you need to register "admin" as user.
 
+![Administration_Admin](https://github.com/trlink/LoRaLink/assets/57213091/7a569796-1f88-4727-97dc-9949280af18c)
+
+
+
 # Access Point
 
-You can configure the AP on this tab.
+You can configure the access point on this tab. If you leave the password empty, the AP is open:
+
+![Administration_AP](https://github.com/trlink/LoRaLink/assets/57213091/18862744-b779-44f0-afbf-99e551394d64)
+
+You can disable SSID broadcasting by checking the "Hide network?" checkbox.
+
 
 # WiFi Access
 
@@ -35,7 +44,7 @@ This is the unique node ID.
 
 ## Device Name
 
-Name of the device (should be unique!).
+Name of the device (should be unique!). The name shouldn't contain special chars.
 
 
 ## Device Position
@@ -46,9 +55,13 @@ The position of the device, which will be send if no GPS-Receiver is connected.
 
 # User Management
 
-On this tab, you can manage existing users (delete, block, reset password)
+On this tab, you can manage existing users (delete, block, reset password).
 
 
 # Files
 
 You can browse the file system, download the configuration, update or delete files on this tab.
+
+# Device
+
+On this tab, you can reset the device (if you want to apply new firmware, after you have uploaded a binary, or after config changes).
