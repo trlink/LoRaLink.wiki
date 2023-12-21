@@ -171,3 +171,23 @@ When a chat-command was send to the device via the web-application, this task se
 
 ### REQUESTFILEDATA 
 
+This task will be created, when the data header was recieved, to retrieve the data from the sender node. If the device restarts, crashes or lost connection, this task will ensure, that the data will be retrieved. After the last block was received, the CONFIRMTRANSFER-Task will be enabled to free ressources.
+
+### CONFIRMTRANSFER 
+
+This task will send the DATA_COMPLETE_IND to the other device. After the message was confirmed, on the sender side the data will be removed from the data-tables and on the receiver side the message will be marked as transferred (and removed from the data tables).
+
+### CHECKWEBSERVER 
+
+This task checks if the internal web server can be connected. After 3 failures, the device restarts. Before I fixed a bug in the used web server library, the webserver often crashed or got unresponsive and also crashed the WiFi-Network.
+
+
+### SEND_POSITION 
+
+If one of the users enabled sending the position, this task sends the position every 15 seconds. This task will be removed when the user disables position tranmission.
+
+
+
+# Licensing
+
+The code is free to use for personal use, if unmodified. If you want to use the project commercially, you have to obtain permission! It's not allowed to use this code inside of ruzzia and states supporting ruzzia!
