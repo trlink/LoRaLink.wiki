@@ -14,6 +14,15 @@ LoRa-Link supports direct 1:1 Chat and so called "Shout Out" messages which are 
 
 Through the use of SD-Cards, it's possible to store a "huge" amount of data on the micro controller, so one device can be shared among several users. The Web-Application to access the device, makes it easier for clients to use the system, because only a modern browser is needed...
 
+## GPS Tracking
+
+With the latest version LoRa-Link uses leaflet & openstreetmap data to show the position of the nodes on a map. The downloaded map tiles are stored on the SD-card for later use, when the device is offline:
+
+![1000058193](https://github.com/trlink/LoRaLink/assets/57213091/2c02733d-8fb5-4f50-be81-f61e56943c5c)
+
+For automatic tile downloading, you need to connect the device to a WiFi-Network, open the device with the wifi assigned IP, open the map and browse the location where you are interested in (also in the wanted zoom level). Tiles which where visited will be sent automatically to the device if they don't exist. Since resources are very limited, only one tile will be uploaded at the same time, so this will take some time...
+
+
 ## How it works
 
 When you are placing nodes around your area, they automatically connect to each other and create a (mesh) network. Messages travel across the entire network following the shortest known path to reach any node in the network. You don't need to configure routes or paths to create or extend your / the  network.
