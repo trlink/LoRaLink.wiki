@@ -28,6 +28,8 @@ It is also possible to record GPS tracks (interval 3min) and export them as GPX-
 
 You can create POI's which will be shown on the Map. You can export and import your POI's.
 
+![poismgmt](https://github.com/trlink/LoRaLink/assets/57213091/574d8bd9-7c47-41c0-92cd-a2c04d9464ab)
+
 
 # How it works
 
