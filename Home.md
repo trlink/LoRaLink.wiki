@@ -22,8 +22,14 @@ With the latest version LoRa-Link uses leaflet & openstreetmap data to show the 
 
 For automatic tile downloading, you need to connect the device to a WiFi-Network, open the device with the wifi assigned IP, open the map and browse the location where you are interested in (also in the wanted zoom level). Tiles which where visited will be sent automatically to the device if they don't exist. Since resources are very limited, only one tile will be uploaded at the same time, so this will take some time...
 
+It is also possible to record GPS tracks (interval 3min) and export them as GPX-files.
 
-## How it works
+## POI Management
+
+You can create POI's which will be shown on the Map. You can export and import your POI's.
+
+
+# How it works
 
 When you are placing nodes around your area, they automatically connect to each other and create a (mesh) network. Messages travel across the entire network following the shortest known path to reach any node in the network. You don't need to configure routes or paths to create or extend your / the  network.
 
