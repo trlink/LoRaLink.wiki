@@ -111,6 +111,15 @@ Now clone the LoRaLink code (https://github.com/trlink/LoRaLink) into the Arduin
 
 Copy the content of the folder ".\LoRaLinkWeb\public_html" (under the LoRaLink-folder) into the root of the SD-Card and put this card into the adapter or shield.
 
+If they don't exist, create the following folders:
+
+* tiles
+* config
+* data
+* poidata
+
+
+
 Compile or Flash the code directly on the device. 
 
 If you want to change the web application, you can use Apache Netbeans to open the project.
