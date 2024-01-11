@@ -30,6 +30,13 @@ You can create POI's which will be shown on the Map. You can export and import y
 
 ![poismgmt](https://github.com/trlink/LoRaLink/assets/57213091/574d8bd9-7c47-41c0-92cd-a2c04d9464ab)
 
+## Route planning
+
+You can use the measurement-tool to measure distances between two or more points. After enabling measurement, you can right click to end measuring, or press "X" at the end label:
+
+![newui](https://github.com/trlink/LoRaLink/assets/57213091/c39b0595-d6c8-4e3e-ac9c-74873717f85b)
+
+
 
 # How it works
 
