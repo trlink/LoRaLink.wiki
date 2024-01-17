@@ -121,6 +121,7 @@ Copy the content of the folder ".\LoRaLinkWeb\public_html" (under the LoRaLink-f
 If they don't exist, create the following folders:
 
 * tiles
+* tiles_sat
 * config
 * data
 * poidata
