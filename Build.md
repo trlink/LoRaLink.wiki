@@ -25,5 +25,8 @@ Solder the modules to the output of the 3.3v regulator (out), the input of the r
 
 ![20240123_094215](https://github.com/trlink/LoRaLink/assets/57213091/0dcc9f0c-f09f-49a6-b590-20b1206c1f7a)
 
+Use some glue to hold the GPS-RX in its place...
+
+Now glue the ESP-mount together, when it is dry, glue it in the bottom housing:
 
 ![20240123_134728](https://github.com/trlink/LoRaLink/assets/57213091/69a208c0-6fdc-4b34-b386-c694e181ea5b)
