@@ -4,12 +4,20 @@ If you have a 3d printer, print the STLs located under: [STL Files](https://gith
 
 Start with the bottom, print the ESP Cage and Feet 1 3x Feet 2 2x...
 
+ESP Mount:
+
+![ESP Mount](https://github.com/trlink/LoRaLink/assets/57213091/7587ccbe-f371-4146-89af-5d0c6877870f)
+
+
+
 You need the following parts (Amazon):
 
-[DS3231](https://www.amazon.de/dp/B07GZHTKCS?psc=1&ref=ppx_yo2ov_dt_b_product_details)
-[INA219](https://www.amazon.de/dp/B0BL2XBYFQ?psc=1&ref=ppx_yo2ov_dt_b_product_details)
-[3.3v DCDC Reg](https://www.amazon.de/dp/B09Z28LTRD?psc=1&ref=ppx_yo2ov_dt_b_product_details)
-[GPS RX](https://www.amazon.de/dp/B088LR3488?psc=1&ref=ppx_yo2ov_dt_b_product_details)
+* [DS3231](https://www.amazon.de/dp/B07GZHTKCS?psc=1&ref=ppx_yo2ov_dt_b_product_details)
+* [INA219](https://www.amazon.de/dp/B0BL2XBYFQ?psc=1&ref=ppx_yo2ov_dt_b_product_details)
+* [3.3v DCDC Reg](https://www.amazon.de/dp/B09Z28LTRD?psc=1&ref=ppx_yo2ov_dt_b_product_details)
+* [GPS RX](https://www.amazon.de/dp/B088LR3488?psc=1&ref=ppx_yo2ov_dt_b_product_details)
+* [LiPo](https://www.amazon.de/gp/product/B08TQSC5G9/ref=ppx_yo_dt_b_search_asin_image?ie=UTF8&psc=1)
+* [Switch](https://www.amazon.de/dp/B0BTM3WQXN?psc=1&ref=ppx_yo2ov_dt_b_product_details)
 
 And a genuine Heltec ESP32 v3 (I ordered mine from Ali-Express), other ESP32's will probably work too, but I could be possible that you need to modify the HardwareConfig.h file...
 
@@ -18,6 +26,11 @@ I put the additional 3.3v regulator in place, because the OLED will start flicke
 
 Place everything in the housing, glue the SD-Card adapter in his place, take care of the lock switch!
 On the right side of the SD-Card & GPS Mount on the INA219 side you can remove the support (if printed with), I created the hole to route the wires through it...
+
+
+
+
+Placement inside housing:
 
 ![20240123_122256](https://github.com/trlink/LoRaLink/assets/57213091/ce7a3dc5-ab37-4624-b119-0e5a7f0fef8d)
 
