@@ -150,10 +150,10 @@ Solder the SD-Card to the following Pins:
 | --- | ---| ---| ---|
 | VCC| 3.3v Pin | 3.3v Pin | 3.3v Pin |
 | GND| Any GND Pin | Any GND Pin | Any GND Pin |
-|MISO | 4 | 22 | 22 |
-|MOSI | 25 | 21 | 21 |
-|CS | 2 | 13 | 13 |
-|SCK | 13 | 17 | 17 |
+|MISO | 4 | 22 | 7 |
+|MOSI | 25 | 21 | 6 |
+|CS | 2 | 13 | 4 |
+|SCK | 13 | 17 | 5 |
 
 
 
