@@ -108,7 +108,6 @@ Now install the following libraries from the Arduino IDE:
 - SD 1.2.4
 - Adafruit SSD1306 2.5.7
 - ArduinoJson 6.19.4
-- Bounce2 2.71.0
 - DS3231 1.1.0
 - EasyDDNS 1.8.0
 
