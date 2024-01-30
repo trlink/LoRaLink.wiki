@@ -44,3 +44,45 @@ Now glue the ESP-mount together, when it is dry, glue it in the bottom housing:
 You have to shorten the feet which stands on the 3.3v regulator.
 
 ![20240123_134728](https://github.com/trlink/LoRaLink/assets/57213091/69a208c0-6fdc-4b34-b386-c694e181ea5b)
+
+
+# Build a 433 MHz Ground Plane Antenna
+
+As already mentioned: the antenna is the most important part of a radio station - the best radio is useless without a propper antenna...
+If you buy these 433MHz antennas which are ment to be used for LoRa or Ham Radios, you'll probably get antennas which are not matching the desired frequency (I tested them all with the NanoVNA: even the 433MHz antennas offered for Ham Radios have an SWR around 1:2, which means that 50% of the input power doesn't leave the antenna (and are reflected into the transmitter)...
+
+A bad SWR can cause the transmitter to be destroyed!
+
+A ground plane antenna can simply be made at home (if you have a VNA, you can get a SWR of 1:1)...
+
+I designed a 3d printable ground plane which can be diassembled for easy carry: 
+
+![eav5n305](https://github.com/trlink/LoRaLink/assets/57213091/ff42d5d1-2e14-4290-bb96-f151b276c371)
+
+You can use the following calculator to get the wire lengths for your frequency:
+
+[Antenna Calculator](https://m0ukd.com/calculators/quarter-wave-ground-plane-antenna-calculator/)
+
+You need:
+
+* [SMA Connector](https://www.amazon.de/dp/B07YD1F4P3?psc=1&ref=ppx_yo2ov_dt_b_product_details)
+* [Cable](https://www.amazon.de/dp/B09FXN7SS8?psc=1&ref=ppx_yo2ov_dt_b_product_details)
+
+Print the [STL-Files](https://github.com/trlink/LoRaLink/tree/main/LoRaLinkWeb/public_html/build/housing/Antenna):
+
+* 5x the rod
+* 4x the connector
+* 1x the base
+* 1x the cap
+
+When everything was printed, solder 4 wires to the base of the SMA connector and one wire to the center pin. If you have, put some shrinking tube on the center pin wire, to avoid a short circuit...
+
+Screw the connector in the base and route the 4 wires through the holes in the base. Make sure, that the connectors are fitting on the base, if they are to tight, use sand paper, so that you can remove them. When everything fits and the connector is screwed in, use some hot glue to seal the holes at the base. If you want the whole antenna water tight, you can drill a hole into the cap and fill it with epoxy...
+ 
+Now use a VNA and cut the wires till you reach an SWR of 1:1
+
+You now have a portable ground plane for 433MHz (70cm).
+
+
+
+
