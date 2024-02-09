@@ -36,7 +36,9 @@ You can use the measurement-tool to measure distances between two or more points
 
 ![newui](https://github.com/trlink/LoRaLink/assets/57213091/c39b0595-d6c8-4e3e-ac9c-74873717f85b)
 
+## Packet Radio over LoRa
 
+Even if LoRa-Link is a complete multi user messaging device, it supports the Packet Radio protocol. You can change the device's mode to Packet Radio via the user button. You can use flexnet or any Packet Radio software which supports serial connections (KISS).
 
 # How it works
 
