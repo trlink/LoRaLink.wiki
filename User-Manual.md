@@ -29,6 +29,17 @@ You can temporarily change the device to a packet radio modem, to get this worki
 
 #### FlexNet installation
 
+Copy the flexnet installation from [here](https://github.com/trlink/LoRaLink/tree/main/LoRaLinkWeb/public_html/build/tools) and install it. After installation start the flexctl.exe as administrator and select "Parameters" in the Tools menu:
+ 
+![flexnet](https://github.com/trlink/LoRaLink/assets/57213091/2dde43c2-70b9-4d09-9419-8f1df5669115)
+
+Add a new KISS driver and select the com port and 115200 as baudrate.
+
+The ESP32 will reset, when the port was opened, so you fist need to start flexnet and when flexnet is started, use the user button to start the Packet Radio mode.
+
+After flexnet is running, you can start paxon or any other Packet Radio software...
+
+
 
 
 
