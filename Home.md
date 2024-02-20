@@ -49,9 +49,7 @@ When you are placing nodes around your area, they automatically connect to each 
 
 ![Network](https://github.com/trlink/LoRaLink/assets/57213091/96651f56-6337-482a-8aa2-f6cb3a95dfd6)
 
-If a path is "blocked" or non existent anymore, the nodes choose another path (if possible). If a node fails, you can replace it by any other node. The new node will take
-![flexnet](https://github.com/trlink/LoRaLink/assets/57213091/b44e6cb5-5b4b-486b-9f91-1021330d2e10)
- over routing the packets without configuration (if it was not serving as a public repeater, if it was a public repeater and when the data was lost, all users are gone, if the content on the sd-card was not backed up).
+If a path is "blocked" or non existent anymore, the nodes choose another path (if possible). If a node fails, you can replace it by any other node. The new node will take over routing the packets without configuration (if it was not serving as a public repeater, if it was a public repeater and when the data was lost, all users are gone, if the content on the sd-card was not backed up).
 
 ## Range of a node
 
@@ -93,7 +91,6 @@ The settings have a significant influence on the distance of your signal: If you
 
 # Build Environment
 
-Please check the build.html file what things to use, to get the code on your ESP (For the moment, the Wiki is more recent).
 During the development of this project I found some issues in used libraries. I fixed them and send them to the project owners, sometimes with (negative) response ("depends on architecture"), sometime nothing happens (last change 4 years ago). I forked these libraries, so please make sure, that you use the forked ones if you don't want to run into troubles (crashes) which are already solved...
 
 ## Arduino IDE
