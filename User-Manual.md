@@ -39,6 +39,9 @@ The ESP32 will reset, when the port was opened, so you fist need to start flexne
 
 After flexnet is running, you can start paxon or any other Packet Radio software...
 
+To leave Packet Radio mode, you need to restart the device.
+
+
 
 
 
