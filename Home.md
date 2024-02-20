@@ -5,7 +5,7 @@ I will add more stuff from time to time, so feel free to come back at any time..
 
 # What is LoRa-Link
 
-Initially I created its predecessor (TR-Link) to send short messages and sensor data from inside caves. The system had some disadvantages, so I redesigned everything to build a multi user off grid communication system. The main idea was, to provide everything to stay in touch with the outside world in case of a break down of the communication systems (especially for the situation in Ukraine). It also can be used to send your GPS position and allows GPS tracking.
+Initially I created its predecessor (TR-Link) to send short messages and sensor data from inside caves. The system had some disadvantages, so I redesigned everything to build a multi user off grid communication system. The main idea was, to provide everything to stay in touch with the outside world in case of a break down of the communication systems (especially for the situation in Ukraine, or in the Ahrtal in Germany). It also can be used to send your GPS position and allows GPS tracking (and export to GPX).
 
 ![1000055603](https://github.com/trlink/LoRaLink/assets/57213091/cdbf3c06-ebdf-4e92-b95a-e9872757e279)
 
@@ -38,7 +38,10 @@ You can use the measurement-tool to measure distances between two or more points
 
 ## Packet Radio over LoRa
 
-Even if LoRa-Link is a complete multi user messaging device, it supports the Packet Radio protocol. You can change the device's mode to Packet Radio via the user button. You can use flexnet or any Packet Radio software which supports serial connections (KISS).
+Even if LoRa-Link is a complete multi user messaging device, it supports the Packet Radio protocol. You can change the device's mode to Packet Radio via the user button. You can use flexnet or any Packet Radio software which supports serial connections (KISS) over USB:
+
+![Paxon](https://github.com/trlink/LoRaLink/assets/57213091/23a2fb27-9242-43cf-b7f6-3efd55515d51)
+
 
 # How it works
 
@@ -46,7 +49,9 @@ When you are placing nodes around your area, they automatically connect to each 
 
 ![Network](https://github.com/trlink/LoRaLink/assets/57213091/96651f56-6337-482a-8aa2-f6cb3a95dfd6)
 
-If a path is "blocked" or non existent anymore, the nodes choose another path (if possible). If a node fails, you can replace it by any other node. The new node will take over routing the packets without configuration (if it was not serving as a public repeater, if it was a public repeater and when the data was lost, all users are gone, if the content on the sd-card was not backed up).
+If a path is "blocked" or non existent anymore, the nodes choose another path (if possible). If a node fails, you can replace it by any other node. The new node will take
+![flexnet](https://github.com/trlink/LoRaLink/assets/57213091/b44e6cb5-5b4b-486b-9f91-1021330d2e10)
+ over routing the packets without configuration (if it was not serving as a public repeater, if it was a public repeater and when the data was lost, all users are gone, if the content on the sd-card was not backed up).
 
 ## Range of a node
 
