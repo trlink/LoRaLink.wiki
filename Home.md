@@ -125,6 +125,7 @@ If they don't exist, create the following folders:
 
 * tiles
 * tiles_sat
+* tiles_sea
 * config
 * data
 * poidata
